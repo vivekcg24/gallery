@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .folder-section {
+            margin-bottom: 50px;
+        }
+
+        .folder-title {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            background: #f0f0f0;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 15px;
+            font-size: 0.9em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Modal for full-size image view */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: #ccc;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 36px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 5px;
+            z-index: 10;
+        }
+
+        .modal-nav:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .modal-prev {
+            left: 20px;
+        }
+
+        .modal-next {
+            right: 20px;
+        }
+
+        .modal-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .no-images {
+            color: white;
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 40px;
+            border-left: 4px solid white;
+        }
+
+        .instructions h2 {
+            margin-bottom: 10px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📸 Image Gallery</h1>
+
+        <!--<div class="instructions">
+            <h2>ℹ️ How to use:</h2>
+            <ol>
+                <li>Your galleries are now set up with images from <strong>images/</strong>, <strong>photos/</strong>, and <strong>pictures/</strong> folders</li>
+                <li>Click any image to view it in full size</li>
+                <li>Use arrow keys or buttons to navigate through images</li>
+                <li>Press ESC or click outside to close full-size view</li>
+            </ol>
+        </div>-->
+
+        <div id="gallery-container"></div>
+    </div>
+
+    <!-- Modal for full-size view -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <button class="modal-nav modal-prev" title="Previous image (←)">❮</button>
+            <img id="modalImage" src="" alt="">
+            <button class="modal-nav modal-next" title="Next image (→)">❯</button>
+            <div class="modal-counter"><span id="imageCounter"></span></div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalClose = document.querySelector('.modal-close');
+        const modalPrev = document.querySelector('.modal-prev');
+        const modalNext = document.querySelector('.modal-next');
+        const imageCounter = document.getElementById('imageCounter');
+
+        let allImages = []; // Flat array of all images
+        let currentImageIndex = -1;
+
+        // Define your folders and images here
+        const galleries = {
+            'Images': [
+                'images/DSC03458.JPG',
+                'images/DSC03459.JPG',
+                'images/DSC03460.JPG',
+                'images/DSC03461.JPG'
+            ],
+            'Photos': [
+                'photos/0E2A3557_result.jpg',
+                'photos/0E2A3558_result.jpg',
+                'photos/0E2A3559_result.jpg',
+                'photos/0E2A3560_result.jpg',
+                'photos/0E2A3561_result.jpg',
+                'photos/0E2A3562_result.jpg',
+                'photos/0E2A3563_result.jpg',
+                'photos/0E2A3564_result.jpg',
+                'photos/0E2A3565_result.jpg',
+                'photos/0E2A3566_result.jpg',
+                'photos/0E2A3567_result.jpg',
+                'photos/0E2A3568_result.jpg',
+                'photos/0E2A3569_result.jpg',
+                'photos/0E2A3570_result.jpg',
+                'photos/0E2A3571_result.jpg',
+                'photos/0E2A3572_result.jpg',
+                'photos/0E2A3573_result.jpg',
+                'photos/0E2A3574_result.jpg',
+                'photos/0E2A3575_result.jpg',
+                'photos/0E2A3576_result.jpg',
+                'photos/0E2A3577_result.jpg',
+                'photos/0E2A3578_result.jpg'
+            ],
+            'Pictures': [
+                'pictures/83b835ae-62b4-412f-8fb7-4bae1dafd1d5.jpeg',
+                'pictures/IMG_1544.jpeg',
+                'pictures/IMG_1545.jpeg',
+                'pictures/IMG_1546.jpeg',
+                'pictures/IMG_1547.jpeg',
+                'pictures/IMG_1548.jpeg',
+                'pictures/IMG_1549.jpeg'
+            ]
+        };
+
+        // Close modal when X is clicked
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside the image
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Navigate to previous image
+        function showPrevious() {
+            if (allImages.length === 0) return;
+            currentImageIndex = (currentImageIndex - 1 + allImages.length) % allImages.length;
+            displayCurrentImage();
+        }
+
+        // Navigate to next image
+        function showNext() {
+            if (allImages.length === 0) return;
+            currentImageIndex = (currentImageIndex + 1) % allImages.length;
+            displayCurrentImage();
+        }
+
+        // Display the current image
+        function displayCurrentImage() {
+            if (currentImageIndex >= 0 && currentImageIndex < allImages.length) {
+                const imagePath = allImages[currentImageIndex];
+                const imageName = imagePath.split('/').pop();
+                modalImage.src = imagePath;
+                modalImage.alt = imageName;
+                imageCounter.textContent = `${currentImageIndex + 1} / ${allImages.length}`;
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modal.classList.remove('active');
+            }
+            // Arrow key navigation when modal is open
+            if (modal.classList.contains('active')) {
+                if (e.key === 'ArrowLeft') {
+                    showPrevious();
+                } else if (e.key === 'ArrowRight') {
+                    showNext();
+                }
+            }
+        });
+
+        // Navigation button click handlers
+        modalPrev.addEventListener('click', showPrevious);
+        modalNext.addEventListener('click', showNext);
+
+        // Open modal with full image
+        function openModal(imageSrc, imageName) {
+            modalImage.src = imageSrc;
+            modalImage.alt = imageName;
+            modal.classList.add('active');
+            
+            // Find current image index in allImages array
+            currentImageIndex = allImages.indexOf(imageSrc);
+            displayCurrentImage();
+        }
+
+        // Build gallery from galleries object
+        function buildGallery() {
+            const container = document.getElementById('gallery-container');
+            container.innerHTML = ''; // Clear existing content
+            allImages = []; // Reset all images array
+
+            let hasContent = false;
+
+            for (const [folderName, images] of Object.entries(galleries)) {
+                if (images.length > 0) {
+                    hasContent = true;
+                    const section = document.createElement('div');
+                    section.className = 'folder-section';
+
+                    const title = document.createElement('h2');
+                    title.className = 'folder-title';
+                    title.textContent = folderName;
+                    section.appendChild(title);
+
+                    const grid = document.createElement('div');
+                    grid.className = 'gallery-grid';
+
+                    images.forEach(imagePath => {
+                        // Add to flat array for navigation
+                        allImages.push(imagePath);
+                        
+                        const imageName = imagePath.split('/').pop();
+                        const item = document.createElement('div');
+                        item.className = 'gallery-item';
+
+                        const img = document.createElement('img');
+                        img.src = imagePath;
+                        img.alt = imageName;
+                        img.addEventListener('click', () => openModal(imagePath, imageName));
+
+                        const titleDiv = document.createElement('div');
+                        titleDiv.className = 'gallery-item-title';
+                        titleDiv.textContent = imageName;
+
+                        item.appendChild(img);
+                        item.appendChild(titleDiv);
+                        grid.appendChild(item);
+                    });
+
+                    section.appendChild(grid);
+                    container.appendChild(section);
+                }
+            }
+
+            // If no images found, show instructions
+            if (!hasContent) {
+                const noImages = document.createElement('div');
+                noImages.className = 'no-images';
+                noImages.innerHTML = `
+                    <p>📁 No images found yet!</p>
+                    <p style="margin-top: 10px; font-size: 0.95em;">Add image paths to the galleries object in the script.</p>
+                `;
+                container.appendChild(noImages);
+            }
+        }
+
+        // Build gallery when page loads
+        window.addEventListener('load', buildGallery);
+    </script>
+</body>
+</html>
