@@ -251,6 +251,197 @@
     </div>
 
     <script>
+        // Embedded images data
+        const embeddedImages = {
+            "Maroon Saree": [
+                "maroon_saree/0E2A3398.jpg",
+                "maroon_saree/0E2A3420.jpg",
+                "maroon_saree/0E2A3425.jpg",
+                "maroon_saree/0E2A3504.jpg"
+            ],
+            "Orange Lehenga": [
+                "orange_lehenga/0E2A3643.jpg"
+            ],
+            "Blue Dress": [
+                "blue_dress/0E2A3801.jpg",
+                "blue_dress/0E2A3846.jpg",
+                "blue_dress/0E2A3872.jpg",
+                "blue_dress/0E2A3911.jpg",
+                "blue_dress/0E2A4005.jpg",
+                "blue_dress/0E2A4088.jpg",
+                "blue_dress/0E2A4094.jpg",
+                "blue_dress/0E2A4097.jpg",
+                "blue_dress/0E2A4113.jpg",
+                "blue_dress/0E2A4118.jpg",
+                "blue_dress/0E2A4192.jpg"
+            ],
+            "Haldi": [
+                "haldi/0E2A4197.jpg",
+                "haldi/0E2A4202.jpg",
+                "haldi/0E2A4204.jpg",
+                "haldi/0E2A4226.jpg",
+                "haldi/0E2A4228.jpg",
+                "haldi/0E2A4233.jpg",
+                "haldi/0E2A4238.jpg",
+                "haldi/0E2A4240.jpg",
+                "haldi/0E2A4241.jpg",
+                "haldi/0E2A4244.jpg",
+                "haldi/0E2A4248.jpg",
+                "haldi/0E2A4254.jpg",
+                "haldi/0E2A4257.jpg",
+                "haldi/0E2A4261.jpg",
+                "haldi/0E2A4271.jpg",
+                "haldi/0E2A4272.jpg",
+                "haldi/0E2A4274.jpg",
+                "haldi/0E2A4279.jpg",
+                "haldi/0E2A4280.jpg",
+                "haldi/0E2A4285.jpg",
+                "haldi/0E2A4290.jpg",
+                "haldi/0E2A4298.jpg",
+                "haldi/0E2A4300.jpg",
+                "haldi/0E2A4301.jpg",
+                "haldi/0E2A4319.jpg",
+                "haldi/0E2A4331.jpg",
+                "haldi/0E2A4338.jpg",
+                "haldi/0E2A4348.jpg",
+                "haldi/0E2A4363.jpg",
+                "haldi/0E2A4376.jpg"
+            ],
+            "Muhurta": [
+                "muhurta/0E2A4405.jpg",
+                "muhurta/0E2A4434.jpg",
+                "muhurta/0E2A4487.jpg",
+                "muhurta/0E2A4521.jpg",
+                "muhurta/0E2A6384.jpg",
+                "muhurta/0E2A6393.jpg",
+                "muhurta/0E2A6402.jpg",
+                "muhurta/0E2A6406.jpg",
+                "muhurta/0E2A6430.jpg",
+                "muhurta/0E2A6434.jpg",
+                "muhurta/0E2A6435.jpg",
+                "muhurta/0E2A6438.jpg",
+                "muhurta/0E2A6471.jpg",
+                "muhurta/0E2A6492.jpg",
+                "muhurta/0E2A6495.jpg",
+                "muhurta/0E2A6497.jpg",
+                "muhurta/0E2A6505.jpg",
+                "muhurta/0E2A6512.jpg",
+                "muhurta/0E2A6516.jpg",
+                "muhurta/0E2A6517.jpg",
+                "muhurta/0E2A6528.jpg",
+                "muhurta/0E2A6534.jpg",
+                "muhurta/0E2A6539.jpg",
+                "muhurta/0E2A6544.jpg",
+                "muhurta/0E2A6556.jpg",
+                "muhurta/0E2A6566.jpg",
+                "muhurta/0E2A6579.jpg",
+                "muhurta/0E2A6606.jpg",
+                "muhurta/0E2A6611.jpg",
+                "muhurta/0E2A6629.jpg",
+                "muhurta/0E2A6633.jpg",
+                "muhurta/0E2A6658.jpg",
+                "muhurta/0E2A6666.jpg",
+                "muhurta/0E2A6676.jpg"
+            ],
+            "Reception": [
+                "reception/0E2A6721.jpg",
+                "reception/0E2A6729.jpg",
+                "reception/0E2A6760.jpg",
+                "reception/0E2A6797.jpg",
+                "reception/0E2A6801.jpg",
+                "reception/0E2A6809.jpg",
+                "reception/0E2A6823.jpg",
+                "reception/0E2A6825.jpg",
+                "reception/0E2A6847.jpg",
+                "reception/0E2A6851.jpg",
+                "reception/0E2A6854.jpg"
+            ],
+            "Traditional Photos": [
+                "traditional_photos/NDS05450.jpg",
+                "traditional_photos/NDS05480.jpg",
+                "traditional_photos/NDS05485.jpg",
+                "traditional_photos/NDS05544.jpg",
+                "traditional_photos/NDS05552.jpg",
+                "traditional_photos/NDS05556.jpg",
+                "traditional_photos/NDS05560.jpg",
+                "traditional_photos/NDS05563.jpg",
+                "traditional_photos/NDS05569.jpg",
+                "traditional_photos/NDS05573.jpg",
+                "traditional_photos/NDS05580.jpg",
+                "traditional_photos/NDS05614.jpg",
+                "traditional_photos/NDS05615.jpg",
+                "traditional_photos/NDS05633.jpg",
+                "traditional_photos/NDS05647.jpg",
+                "traditional_photos/NDS05653.jpg",
+                "traditional_photos/NDS05660.jpg",
+                "traditional_photos/NDS05771.jpg",
+                "traditional_photos/NDS05787.jpg",
+                "traditional_photos/NDS05801.jpg",
+                "traditional_photos/NDS05806.jpg",
+                "traditional_photos/NDS05808.jpg",
+                "traditional_photos/NDS05812.jpg",
+                "traditional_photos/NDS05813.jpg",
+                "traditional_photos/NDS05832.jpg",
+                "traditional_photos/NDS05840.jpg",
+                "traditional_photos/NDS05843.jpg",
+                "traditional_photos/NDS05871.jpg",
+                "traditional_photos/NDS05878.jpg",
+                "traditional_photos/NDS05883.jpg",
+                "traditional_photos/NDS05887.jpg",
+                "traditional_photos/NDS05889.jpg",
+                "traditional_photos/NDS05928.jpg",
+                "traditional_photos/NDS05973.jpg",
+                "traditional_photos/NRL06764.jpg",
+                "traditional_photos/NRL06772.jpg",
+                "traditional_photos/NRL07086.jpg",
+                "traditional_photos/NRL07164.jpg",
+                "traditional_photos/NRL07178.jpg",
+                "traditional_photos/NRL07187.jpg",
+                "traditional_photos/NRL07189.jpg",
+                "traditional_photos/NRL07191.jpg",
+                "traditional_photos/NRL07197.jpg",
+                "traditional_photos/NRL07198.jpg",
+                "traditional_photos/NRL07200.jpg",
+                "traditional_photos/NRL07203.jpg",
+                "traditional_photos/NRL07206.jpg",
+                "traditional_photos/NRL07207.jpg",
+                "traditional_photos/NRL07212.jpg",
+                "traditional_photos/NRL07214.jpg",
+                "traditional_photos/NRL07215.jpg",
+                "traditional_photos/NRL07225.jpg",
+                "traditional_photos/NRL07226.jpg",
+                "traditional_photos/NRL07229.jpg",
+                "traditional_photos/NRL07230.jpg",
+                "traditional_photos/NRL07232.jpg",
+                "traditional_photos/NRL07238.jpg",
+                "traditional_photos/NRL07252.jpg",
+                "traditional_photos/NRL07255.jpg",
+                "traditional_photos/NRL07257.jpg",
+                "traditional_photos/NRL07259.jpg",
+                "traditional_photos/NRL07261.jpg",
+                "traditional_photos/NRL07266.jpg",
+                "traditional_photos/NRL07268.jpg",
+                "traditional_photos/NRL07269.jpg",
+                "traditional_photos/NRL07270.jpg",
+                "traditional_photos/NRL07273.jpg",
+                "traditional_photos/NRL07275.jpg",
+                "traditional_photos/NRL07277.jpg",
+                "traditional_photos/NRL07278.jpg",
+                "traditional_photos/NRL07279.jpg",
+                "traditional_photos/NRL07280.jpg",
+                "traditional_photos/NRL07282.jpg",
+                "traditional_photos/NRL07283.jpg",
+                "traditional_photos/NRL07284.jpg",
+                "traditional_photos/NRL07288.jpg",
+                "traditional_photos/NRL07290.jpg",
+                "traditional_photos/NRL07293.jpg",
+                "traditional_photos/NRL07302.jpg",
+                "traditional_photos/NRL07319.jpg",
+                "traditional_photos/NRL07333.jpg",
+                "traditional_photos/NRL07341.jpg"
+            ]
+        };;
+
         const modal = document.getElementById('imageModal');
         const modalImage = document.getElementById('modalImage');
         const modalClose = document.querySelector('.modal-close');
@@ -260,41 +451,7 @@
 
         let allImages = []; // Flat array of all images
         let currentImageIndex = -1;
-
-        // Define your folders and images here
-        const galleries = {
-            'Maroon Saree': [
-                'maroon_saree/0E2A3398.JPG',
-                'maroon_saree/0E2A3420.JPG',
-                'maroon_saree/0E2A3425.JPG',
-                'maroon_saree/0E2A3504.JPG'
-            ],
-            'Orange Lehenga': [
-                'orange_lehenga/0E2A3643.JPG'
-            ],
-            'Blue Dress': [
-                'blue_dress/0E2A3801.JPG',
-                'blue_dress/0E2A3846.JPG',
-                'blue_dress/0E2A3872.JPG',
-                'blue_dress/0E2A3911.JPG',
-                'blue_dress/0E2A4005.JPG',
-                'blue_dress/0E2A4088.JPG',
-                'blue_dress/0E2A4094.JPG',
-                'blue_dress/0E2A4097.JPG',
-                'blue_dress/0E2A4113.JPG',
-                'blue_dress/0E2A4118.JPG',
-                'blue_dress/0E2A4192.JPG'
-            ],
-            'Pictures': [
-                'pictures/83b835ae-62b4-412f-8fb7-4bae1dafd1d5.jpeg',
-                'pictures/IMG_1544.jpeg',
-                'pictures/IMG_1545.jpeg',
-                'pictures/IMG_1546.jpeg',
-                'pictures/IMG_1547.jpeg',
-                'pictures/IMG_1548.jpeg',
-                'pictures/IMG_1549.jpeg'
-            ]
-        };
+        let galleries = {}; // Will be loaded from images.json
 
         // Close modal when X is clicked
         modalClose.addEventListener('click', () => {
@@ -425,7 +582,24 @@
         }
 
         // Build gallery when page loads
-        window.addEventListener('load', buildGallery);
+        function initGallery() {
+            // Use embedded images directly
+            if (typeof embeddedImages !== 'undefined' && Object.keys(embeddedImages).length > 0) {
+                galleries = embeddedImages;
+                buildGallery();
+            } else {
+                const container = document.getElementById('gallery-container');
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'no-images';
+                errorDiv.innerHTML = `
+                    <p>⚠️ No images found</p>
+                    <p style="margin-top: 10px; font-size: 0.95em;">Run: <code>python3 generate-images.py</code></p>
+                `;
+                container.appendChild(errorDiv);
+            }
+        }
+
+        window.addEventListener('load', initGallery);
     </script>
 </body>
 </html>
