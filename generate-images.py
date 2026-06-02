@@ -7,21 +7,32 @@ Run this whenever you add new images to update the gallery.
 
 import os
 import json
+import re
 from pathlib import Path
 from collections import defaultdict
 
 # Image extensions to include
 IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.JPG', '.JPEG', '.PNG', '.GIF', '.WEBP'}
 
+def natural_sort_key(text):
+    """
+    Create a sort key that handles natural sorting.
+    Example: IMG_1, IMG_2, IMG_10 (not IMG_1, IMG_10, IMG_2)
+    """
+    return [int(c) if c.isdigit() else c.lower() for c in re.split(r'(\d+)', text)]
+
 def get_image_files(directory):
-    """Get all image files in a directory, sorted by name."""
+    """Get all image files in a directory, sorted by name (natural sort)."""
     images = []
     
     if not os.path.isdir(directory):
         return images
     
     try:
-        for filename in sorted(os.listdir(directory)):
+        # Get all files and sort them naturally
+        filenames = sorted(os.listdir(directory), key=natural_sort_key)
+        
+        for filename in filenames:
             filepath = os.path.join(directory, filename)
             if os.path.isfile(filepath):
                 _, ext = os.path.splitext(filename)
@@ -39,8 +50,10 @@ def generate_images_json():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     galleries = {}
     
-    # Scan all subdirectories for images
-    for item in sorted(os.listdir(script_dir)):
+    # Scan all subdirectories for images (sorted naturally)
+    all_items = sorted(os.listdir(script_dir), key=natural_sort_key)
+    
+    for item in all_items:
         item_path = os.path.join(script_dir, item)
         
         # Skip hidden files, .git, and the script itself
