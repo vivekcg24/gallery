@@ -65,25 +65,20 @@
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
         }
 
-        .gallery-item img {
+        /* Use a background-image thumb to make saving via right-click harder */
+        .gallery-thumb {
             width: 100%;
             height: 250px;
-            object-fit: cover;
+            background-size: cover;
+            background-position: center;
             display: block;
+            -webkit-user-drag: none;
+            user-select: none;
         }
 
+        /* Hide filenames/captions to avoid showing file names */
         .gallery-item-title {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
-            color: white;
-            padding: 15px;
-            font-size: 0.9em;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            display: none;
         }
 
         /* Modal for full-size image view */
@@ -648,6 +643,18 @@
             displayCurrentImage();
         }
 
+        // Prevent basic image downloading and dragging
+        // Disable context menu on thumbnail items and modal image
+        document.addEventListener('contextmenu', function(e) {
+            if (e.target.closest('.gallery-item') || e.target.closest('.modal-content')) {
+                e.preventDefault();
+            }
+        }, false);
+
+        // Prevent dragging of images
+        modalImage.setAttribute('draggable', 'false');
+        modalImage.addEventListener('dragstart', function(e) { e.preventDefault(); });
+
         // Build gallery from galleries object
         function buildGallery() {
             const container = document.getElementById('gallery-container');
@@ -673,22 +680,22 @@
                     images.forEach(imagePath => {
                         // Add to flat array for navigation
                         allImages.push(imagePath);
-                        
+
                         const imageName = imagePath.split('/').pop();
                         const item = document.createElement('div');
                         item.className = 'gallery-item';
 
-                        const img = document.createElement('img');
-                        img.src = imagePath;
-                        img.alt = imageName;
-                        img.addEventListener('click', () => openModal(imagePath, imageName));
+                        // Use a background-image thumb to avoid direct <img> right-click
+                        const thumb = document.createElement('div');
+                        thumb.className = 'gallery-thumb';
+                        thumb.style.backgroundImage = `url("${imagePath}")`;
+                        thumb.setAttribute('role', 'button');
+                        thumb.setAttribute('aria-label', imageName);
+                        thumb.addEventListener('click', () => openModal(imagePath, imageName));
+                        thumb.addEventListener('contextmenu', e => e.preventDefault());
+                        thumb.addEventListener('dragstart', e => e.preventDefault());
 
-                        const titleDiv = document.createElement('div');
-                        titleDiv.className = 'gallery-item-title';
-                        titleDiv.textContent = imageName;
-
-                        item.appendChild(img);
-                        item.appendChild(titleDiv);
+                        item.appendChild(thumb);
                         grid.appendChild(item);
                     });
 
